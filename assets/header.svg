@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Bruno Resende Silva, frontend-focused full-stack developer. An interface builds itself from wireframe to design to interaction.">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f0a1f"/>
+      <stop offset=".55" stop-color="#1b0f38"/>
+      <stop offset="1" stop-color="#2d1559"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".8" cy=".35" r=".55">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#d8c8ff" fill-opacity=".10"/>
+    </pattern>
+    <clipPath id="round"><rect width="1200" height="300" rx="16"/></clipPath>
+  </defs>
+
+  <style>
+    text { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Inter, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, "Cascadia Code", Consolas, "SF Mono", Menlo, monospace; }
+
+    /* blocks: dashed wireframe first, then filled design */
+    .blk { fill: #3a2470; stroke: #c4aaff; stroke-width: 1.5; stroke-dasharray: 6 5; stroke-opacity: 0;
+           animation: blk 9s infinite backwards; }
+    .acc { fill: #a779ff; }
+    @keyframes blk {
+      0%   { fill-opacity: 0; stroke-opacity: 0; }
+      6%   { fill-opacity: 0; stroke-opacity: .9; }
+      34%  { fill-opacity: 0; stroke-opacity: .9; }
+      44%  { fill-opacity: 1; stroke-opacity: 0; }
+      92%  { fill-opacity: 1; stroke-opacity: 0; }
+      100% { fill-opacity: 0; stroke-opacity: 0; }
+    }
+    .d1 { animation-delay: .1s; } .d2 { animation-delay: .25s; } .d3 { animation-delay: .4s; }
+    .d4 { animation-delay: .55s; } .d5 { animation-delay: .7s; } .d6 { animation-delay: .85s; }
+
+    /* layout guides visible only in the wireframe stage */
+    .guide { stroke: #c4aaff; stroke-opacity: 0; stroke-width: 1; stroke-dasharray: 2 4; animation: guide 9s infinite; }
+    @keyframes guide { 0%{stroke-opacity:0} 6%{stroke-opacity:.35} 34%{stroke-opacity:.35} 42%{stroke-opacity:0} 100%{stroke-opacity:0} }
+
+    /* chart draws itself after the design stage */
+    .chart { fill: none; stroke: #c9b0ff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+             stroke-dasharray: 260; stroke-dashoffset: 0; animation: chart 9s infinite; }
+    @keyframes chart { 0%{stroke-dashoffset:260} 44%{stroke-dashoffset:260} 56%{stroke-dashoffset:0} 92%{stroke-dashoffset:0} 100%{stroke-dashoffset:260} }
+    .area { fill: #a779ff; fill-opacity: .18; animation: area 9s infinite; }
+    @keyframes area { 0%{fill-opacity:0} 52%{fill-opacity:0} 58%{fill-opacity:.18} 92%{fill-opacity:.18} 100%{fill-opacity:0} }
+
+    /* button press */
+    .btn { transform-box: fill-box; transform-origin: center; animation: btn 9s infinite; }
+    @keyframes btn { 0%,62%{transform:scale(1)} 64%{transform:scale(.92)} 66%,100%{transform:scale(1)} }
+    .btnlbl { fill: #1b0f38; font-size: 13px; font-weight: 700; animation: lbl 9s infinite; }
+    @keyframes lbl { 0%{fill-opacity:0} 40%{fill-opacity:0} 46%{fill-opacity:1} 92%{fill-opacity:1} 100%{fill-opacity:0} }
+
+    /* toggle switch */
+    .track { fill: #a779ff; animation: track 9s infinite; }
+    @keyframes track { 0%{fill:#3a2470;fill-opacity:0} 40%{fill:#3a2470;fill-opacity:0} 46%{fill:#3a2470;fill-opacity:1} 74%{fill:#3a2470;fill-opacity:1} 77%{fill:#a779ff;fill-opacity:1} 92%{fill:#a779ff;fill-opacity:1} 100%{fill:#3a2470;fill-opacity:0} }
+    .knob { fill: #ffffff; transform: translateX(22px); animation: knob 9s infinite; }
+    @keyframes knob { 0%{transform:translateX(0);fill-opacity:0} 40%{transform:translateX(0);fill-opacity:0} 46%{transform:translateX(0);fill-opacity:1}
+                      74%{transform:translateX(0)} 77%{transform:translateX(22px)} 92%{transform:translateX(22px);fill-opacity:1} 100%{transform:translateX(22px);fill-opacity:0} }
+
+    /* toast after the click */
+    .toast { opacity: 1; animation: toast 9s infinite; }
+    @keyframes toast { 0%,64%{opacity:0;transform:translateY(-8px)} 68%{opacity:1;transform:translateY(0)} 90%{opacity:1;transform:translateY(0)} 95%,100%{opacity:0;transform:translateY(0)} }
+
+    /* cursor path: enters, clicks Save, clicks the toggle, leaves */
+    .cursor { opacity: 0; animation: cur 9s infinite; }
+    @keyframes cur {
+      0%,48%  { opacity: 0; transform: translate(760px, 270px); }
+      52%     { opacity: 1; transform: translate(700px, 262px); }
+      62%     { opacity: 1; transform: translate(262px, 236px); }
+      65%     { opacity: 1; transform: translate(262px, 236px); }
+      73%     { opacity: 1; transform: translate(566px, 238px); }
+      78%     { opacity: 1; transform: translate(566px, 238px); }
+      86%     { opacity: 0; transform: translate(640px, 270px); }
+      100%    { opacity: 0; transform: translate(640px, 270px); }
+    }
+    .ripple { fill: none; stroke: #ffffff; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+    .r1 { animation: r1 9s infinite; }
+    .r2 { animation: r2 9s infinite; }
+    @keyframes r1 { 0%,63%{opacity:0;transform:scale(.4)} 64%{opacity:.8;transform:scale(.4)} 69%,100%{opacity:0;transform:scale(1.6)} }
+    @keyframes r2 { 0%,75%{opacity:0;transform:scale(.4)} 76%{opacity:.8;transform:scale(.4)} 81%,100%{opacity:0;transform:scale(1.6)} }
+
+    /* process stepper on the right */
+    .step { fill: #8f7bb8; font-size: 15px; }
+    .s1 { animation: s1 9s infinite; } .s2 { animation: s2 9s infinite; } .s3 { animation: s3 9s infinite; } .s4 { animation: s4 9s infinite; fill: #ffffff; }
+    @keyframes s1 { 0%{fill:#8f7bb8} 4%,36%{fill:#ffffff} 40%,100%{fill:#8f7bb8} }
+    @keyframes s2 { 0%,38%{fill:#8f7bb8} 42%,56%{fill:#ffffff} 60%,100%{fill:#8f7bb8} }
+    @keyframes s3 { 0%,58%{fill:#8f7bb8} 62%,80%{fill:#ffffff} 84%,100%{fill:#8f7bb8} }
+    @keyframes s4 { 0%,82%{fill:#8f7bb8} 85%,94%{fill:#ffffff} 98%,100%{fill:#8f7bb8} }
+    .bar { fill: #a779ff; animation: bar 9s infinite; }
+    @keyframes bar { 0%{transform:translateX(0)} 36%{transform:translateX(0)} 42%,56%{transform:translateX(104px)} 62%,80%{transform:translateX(196px)} 85%,100%{transform:translateX(320px)} }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+
+  <g clip-path="url(#round)">
+    <rect width="1200" height="300" fill="url(#bg)"/>
+    <rect width="1200" height="300" fill="url(#glow)"/>
+    <rect width="660" height="300" fill="url(#dots)"/>
+
+    <!-- browser window -->
+    <rect x="56" y="34" width="572" height="232" rx="14" fill="#160d2e" stroke="#c4aaff" stroke-opacity=".28"/>
+    <line x1="56" y1="62" x2="628" y2="62" stroke="#c4aaff" stroke-opacity=".18"/>
+    <circle cx="76" cy="48" r="4.5" fill="#c4aaff" fill-opacity=".35"/>
+    <circle cx="92" cy="48" r="4.5" fill="#c4aaff" fill-opacity=".35"/>
+    <circle cx="108" cy="48" r="4.5" fill="#c4aaff" fill-opacity=".35"/>
+    <rect x="200" y="42" width="290" height="12" rx="6" fill="#c4aaff" fill-opacity=".10"/>
+
+    <!-- layout guides -->
+    <line class="guide" x1="190" y1="70" x2="190" y2="258"/>
+    <line class="guide" x1="388" y1="70" x2="388" y2="258"/>
+    <line class="guide" x1="72" y1="208" x2="612" y2="208"/>
+
+    <!-- sidebar -->
+    <rect class="blk d1" x="72" y="76" width="108" height="176" rx="8"/>
+    <rect class="blk d2" x="84" y="92" width="72" height="9" rx="4.5" style="fill:#5b3a9e"/>
+    <rect class="blk d2" x="84" y="112" width="84" height="9" rx="4.5" style="fill:#5b3a9e"/>
+    <rect class="blk d2" x="84" y="132" width="60" height="9" rx="4.5" style="fill:#5b3a9e"/>
+
+    <!-- title + subtitle -->
+    <rect class="blk acc d3" x="200" y="78" width="210" height="14" rx="7"/>
+    <rect class="blk d3" x="200" y="100" width="300" height="8" rx="4"/>
+
+    <!-- stat card -->
+    <rect class="blk d4" x="200" y="122" width="178" height="76" rx="10"/>
+    <rect class="blk acc d4" x="214" y="136" width="64" height="20" rx="5"/>
+    <rect class="blk d4" x="214" y="166" width="140" height="8" rx="4" style="fill:#5b3a9e"/>
+    <rect class="blk d4" x="214" y="180" width="100" height="8" rx="4" style="fill:#5b3a9e"/>
+
+    <!-- chart card -->
+    <rect class="blk d5" x="398" y="122" width="214" height="76" rx="10"/>
+    <polygon class="area" points="410,188 440,170 470,176 500,152 530,160 560,136 598,142 598,190 410,190"/>
+    <polyline class="chart" points="410,188 440,170 470,176 500,152 530,160 560,136 598,142"/>
+
+    <!-- button -->
+    <g class="btn">
+      <rect class="blk acc d6" x="200" y="220" width="116" height="30" rx="15"/>
+      <text class="btnlbl" x="258" y="240" text-anchor="middle">Save</text>
+    </g>
+
+    <!-- toggle -->
+    <rect class="blk d6" x="420" y="226" width="100" height="9" rx="4.5" style="fill:#5b3a9e"/>
+    <rect class="blk d6" x="552" y="222" width="46" height="24" rx="12" style="fill:none"/>
+    <rect class="track" x="552" y="222" width="46" height="24" rx="12"/>
+    <circle class="knob" cx="564" cy="234" r="8.5"/>
+
+    <!-- toast -->
+    <g class="toast">
+      <rect x="436" y="72" width="176" height="36" rx="10" fill="#ffffff"/>
+      <circle cx="456" cy="90" r="8" fill="#16a34a"/>
+      <path d="M452 90 l3 3 l6 -6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="472" y="95" font-size="14" font-weight="600" fill="#1b0f38">Changes saved</text>
+    </g>
+
+    <!-- click ripples -->
+    <circle class="ripple r1" cx="262" cy="236" r="14"/>
+    <circle class="ripple r2" cx="566" cy="238" r="14"/>
+
+    <!-- cursor (drawn at origin, moved by CSS) -->
+    <g class="cursor">
+      <path d="M0 0 L0 22 L6 16 L10.5 26 L14 24.5 L9.5 15 L17 15 Z" fill="#ffffff" stroke="#1b0f38" stroke-width="1.5" stroke-linejoin="round"/>
+    </g>
+
+    <!-- right side text -->
+    <rect x="700" y="78" width="56" height="4" rx="2" fill="#a779ff"/>
+    <text x="700" y="128" font-size="44" font-weight="700" fill="#ffffff" letter-spacing="-1">Bruno Resende Silva</text>
+    <text x="700" y="166" font-size="22" font-weight="500" fill="#d9c9ff">Frontend-focused Full-Stack Developer</text>
+
+    <g class="mono">
+      <text class="step mono s1" x="700" y="222">wireframe</text>
+      <text class="step mono" x="790" y="222" fill="#5f4d85">→</text>
+      <text class="step mono s2" x="808" y="222">design</text>
+      <text class="step mono" x="874" y="222" fill="#5f4d85">→</text>
+      <text class="step mono s3" x="896" y="222">interact</text>
+      <text class="step mono" x="980" y="222" fill="#5f4d85">→</text>
+      <text class="step mono s4" x="1000" y="222">ship</text>
+    </g>
+    <rect x="700" y="236" width="400" height="2" rx="1" fill="#c4aaff" fill-opacity=".15"/>
+    <rect class="bar" x="700" y="236" width="80" height="2" rx="1"/>
+  </g>
+</svg>
